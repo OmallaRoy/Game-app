@@ -62,6 +62,7 @@
 
 
 import useData from "./useData";
+import type { Genre } from "./useGenres";
 
 export interface Platform{
     id:number;
@@ -81,6 +82,6 @@ export interface Game{
 }
 
 //Deleted FetchGamesResponse
-
-const useGames = () => useData<Game>('/games')
+// fltering games by genre
+const useGames = (selectedGenre:Genre | null ) => useData<Game>('/games',{params:{genres:selectedGenre?.id}},[selectedGenre?.id])
 export default useGames
