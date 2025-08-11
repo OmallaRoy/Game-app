@@ -6,10 +6,8 @@
 //     id:number;
 //     name:string;
 //     slug:string;
-    
+
 // }
-
-
 
 // export interface Game{
 //     id:number;
@@ -29,11 +27,10 @@
 //     const [error,setError] = useState('')
 //     const [isLoading,setLoading] = useState(false)
 
-    
 //         useEffect(
 //             () => {
 //                 const controller = new AbortController();
-                
+
 //                 setLoading
 
 //                 apiClient.get<FetchGamesResponse>('/games',{signal:controller.signal})
@@ -45,45 +42,50 @@
 //                     setLoading(false)
 //                 })
 
-//             return () => controller.abort()      
-          
+//             return () => controller.abort()
+
 //             },[]
 //         )
 //  return {games,error,isLoading}
-    
+
 // }
 
 // export default useGames
 
 //The code above doesnt align with generic types and the one below aligns
 
-
-
-
-
+import type { GameQuery } from "@/App";
 import useData from "./useData";
-import type { Genre } from "./useGenres";
 
-export interface Platform{
-    id:number;
-    name:string;
-    slug:string;
-    
+// import type { Genre } from "./useGenres";
+
+export interface Platform {
+  id: number;
+  name: string;
+  slug: string;
 }
 
-
-
-export interface Game{
-    id:number;
-    name:string;
-    background_image:string | null;
-    parent_platforms:{platform:Platform}[];
-    metacritic:number
+export interface Game {
+  id: number;
+  name: string;
+  background_image: string | null;
+  parent_platforms: { platform: Platform }[];
+  metacritic: number;
 }
 
 //Deleted FetchGamesResponse
 // fltering games by genre
-const useGames = (selectedGenre:Genre | null,selectedPlatform:Platform|null ) => useData<Game>('/games',
-    {params:{genres:selectedGenre?.id,platforms:selectedPlatform?.id}}
-    ,[selectedGenre?.id,selectedPlatform?.id])
-export default useGames
+const useGames = (
+//   selectedGenre: Genre | null,
+//   selectedPlatform: Platform | null
+
+gameQuery:GameQuery
+) =>
+  useData<Game>(
+    "/games",
+    // { params: { genres: selectedGenre?.id, platforms: selectedPlatform?.id } },
+    { params: { genres: gameQuery.genre?.id, platforms: gameQuery.platform?.id } },
+    // [selectedGenre?.id, selectedPlatform?.id]
+    [gameQuery]
+  );
+export default useGames;
