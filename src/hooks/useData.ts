@@ -19,7 +19,7 @@ const [data,setData] = useState<T[]>([])
             () => {
                 const controller = new AbortController();
                 
-                setLoading
+                setLoading(true)
 
                 apiClient.get<FetchResponse<T>>(endpoint,{signal:controller.signal,...requestConfig})
                   .then(res => {setData(res.data.results);
