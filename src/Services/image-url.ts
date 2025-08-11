@@ -1,10 +1,12 @@
 
 const getCroppedImageUrl = (url:string | null) => {
 
-     if (!url) {
-    // ✅ fallback placeholder image
-    return "https://placehold.co/600x400?text=No+Image";
-  }
+//      if (!url) {
+//     // ✅ fallback placeholder image
+//     return "https://placehold.co/600x400?text=No+Image";
+//   }
+
+ if (!url) return '';
 
     const target = 'media/';
     const index = url.indexOf(target) + target.length;

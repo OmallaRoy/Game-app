@@ -84,7 +84,11 @@ gameQuery:GameQuery
   useData<Game>(
     "/games",
     // { params: { genres: selectedGenre?.id, platforms: selectedPlatform?.id } },
-    { params: { genres: gameQuery.genre?.id, platforms: gameQuery.platform?.id } },
+    { params: { 
+        genres: gameQuery.genre?.id, 
+        platforms: gameQuery.platform?.id,
+        ordering:gameQuery.sortOrder
+    } },
     // [selectedGenre?.id, selectedPlatform?.id]
     [gameQuery]
   );
