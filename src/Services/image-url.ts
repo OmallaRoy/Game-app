@@ -1,4 +1,4 @@
-
+import noImage from '../assets/no-image-placeholder.webp'
 const getCroppedImageUrl = (url:string | null) => {
 
 //      if (!url) {
@@ -6,7 +6,7 @@ const getCroppedImageUrl = (url:string | null) => {
 //     return "https://placehold.co/600x400?text=No+Image";
 //   }
 
- if (!url) return '';
+ if (!url) return noImage;
 
     const target = 'media/';
     const index = url.indexOf(target) + target.length;
