@@ -46,7 +46,8 @@
 // Code above doesnt have the generic types while the code below has 
 
 
-import useData from "./useData";
+// import useData from "./useData";    //replaced 
+import genres from "@/Data/genres";
 
 export interface Genre {
     id:number;
@@ -56,5 +57,9 @@ export interface Genre {
 
 
 
-const useGenres = () => useData<Genre>('/genres')
+// const useGenres = () => useData<Genre>('/genres')
+
+//Replaced the above line of code with the code below since later on 
+const useGenres = () => ({data:genres,isLoading:false,error:null})
+
 export default useGenres
